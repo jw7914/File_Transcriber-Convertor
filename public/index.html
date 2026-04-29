@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a class="nav-link is-active" href="/">Converter</a>
+      <a class="nav-link" href="/transcribe.html">Transcribe</a>
+    </nav>
+    <main class="page-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">File Converter</p>
+        <h1>Convert audio, video, and image files in one place.</h1>
+        <p class="hero-copy">
+          Upload a file, choose the output type, and download the converted result.
+          Everything happens right here in your conversion workspace.
+        </p>
+        <div class="feature-grid">
+          <article>
+            <span>Audio</span>
+            <p>MP3, M4A, WAV, FLAC, OGG, OPUS and more</p>
+          </article>
+          <article>
+            <span>Video</span>
+            <p>MP4, MOV, MKV, WEBM, AVI, TS and more</p>
+          </article>
+          <article>
+            <span>Flexible Output</span>
+            <p>Pick clean dropdown options for output formats without manual typing</p>
+          </article>
+          <article>
+            <span>Transcription</span>
+            <p>Open the transcription page to turn audio or video into readable text with Whisper</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <form id="convert-form" class="convert-form">
+          <div class="field">
+            <span>Choose file</span>
+            <input id="file" name="file" type="file" class="visually-hidden-input" required />
+            <label id="drop-zone" class="drop-zone" for="file" tabindex="0" aria-label="Choose or drop a file">
+              <p class="drop-zone-title">Drag and drop a file here</p>
+              <p class="drop-zone-copy">or click to browse from your device</p>
+              <p id="selected-file" class="selected-file">No file selected yet.</p>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Output family</span>
+            <select id="category" name="category" required>
+              <option value="audio">Audio</option>
+              <option value="video">Video</option>
+              <option value="image">Image</option>
+              <option value="subtitle">Subtitle</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Target extension</span>
+            <select id="targetFormat" name="targetFormat" required>
+              <option value="">Choose an output format</option>
+            </select>
+            <p id="format-hint" class="field-hint">
+              Available output formats will load here.
+            </p>
+          </label>
+
+          <button id="submit-button" type="submit">Convert File</button>
+        </form>
+
+        <div class="status-card">
+          <p class="status-label">Status</p>
+          <p id="status-message">Ready for upload.</p>
+          <a id="download-button" class="download-button is-hidden" href="#" download>
+            Download Converted File
+          </a>
+          <p class="status-note">
+            If a conversion fails, try a different extension or output family.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+  </html>

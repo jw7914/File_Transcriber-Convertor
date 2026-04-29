@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ffmpeg-file-converter
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      CHOKIDAR_USEPOLLING: "true"
+      DATA_ROOT_DIR: "/data/file_converter"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - app_data:/data
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  node_modules:
+  app_data:

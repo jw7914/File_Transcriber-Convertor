@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Transcriber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a class="nav-link" href="/">Converter</a>
+      <a class="nav-link is-active" href="/transcribe.html">Transcribe</a>
+    </nav>
+    <main class="page-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">Whisper Transcriber</p>
+        <h1>Turn meetings, voice notes, and videos into text.</h1>
+        <p class="hero-copy">
+          Upload audio or video, choose a Whisper model, and get a transcript right in the browser.
+          You can copy it, download it as text, or keep the timed segments for reference.
+        </p>
+        <div class="feature-grid">
+          <article>
+            <span>Audio + Video</span>
+            <p>Use MP3, WAV, M4A, MP4, MOV, WEBM, and other common media files</p>
+          </article>
+          <article>
+            <span>Whisper Models</span>
+            <p>Pick faster or more accurate models depending on your file size and quality needs</p>
+          </article>
+          <article>
+            <span>Transcript Tools</span>
+            <p>Copy the final text or download a plain text transcript after processing</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <form id="transcribe-form" class="convert-form">
+          <div class="field">
+            <span>Choose media file</span>
+            <input id="transcribe-file" name="file" type="file" class="visually-hidden-input" required />
+            <label
+              id="transcribe-drop-zone"
+              class="drop-zone"
+              for="transcribe-file"
+              tabindex="0"
+              aria-label="Choose or drop a media file for transcription"
+            >
+              <p class="drop-zone-title">Drag and drop audio or video here</p>
+              <p class="drop-zone-copy">or click to browse from your device</p>
+              <p id="transcribe-selected-file" class="selected-file">No file selected yet.</p>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Whisper model</span>
+            <select id="transcribe-model" name="model" required></select>
+            <p id="transcribe-model-hint" class="field-hint">Loading available models.</p>
+          </label>
+
+          <label class="field">
+            <span>Task</span>
+            <select id="transcribe-task" name="task" required></select>
+            <p class="field-hint">Use transcription to keep the source language, or translate to produce English output.</p>
+          </label>
+
+          <label class="field">
+            <span>Language</span>
+            <select id="transcribe-language" name="language" required></select>
+            <p class="field-hint">Choose Auto detect unless you already know the spoken language.</p>
+          </label>
+
+          <button id="transcribe-submit-button" type="submit">Transcribe File</button>
+        </form>
+
+        <div class="status-card">
+          <p class="status-label">Status</p>
+          <p id="transcribe-status-message">Ready for upload.</p>
+          <div class="action-row">
+            <button id="copy-transcript-button" class="secondary-button" type="button" disabled>Copy Transcript</button>
+            <button id="download-transcript-button" class="secondary-button" type="button" disabled>Download TXT</button>
+            <button id="save-transcript-button" class="secondary-button" type="button" disabled>Save Transcript</button>
+          </div>
+          <label class="checkbox-row" for="save-timed-sections">
+            <input id="save-timed-sections" type="checkbox" checked />
+            <span>Save timed sections with the transcript</span>
+          </label>
+          <p class="status-note">
+            Larger Whisper models are more accurate, but they will take longer and use more memory.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <section class="results-shell">
+      <article class="results-card">
+        <div class="results-header">
+          <div>
+            <p class="status-label">Transcript</p>
+            <p id="transcript-meta" class="field-hint">No transcript yet.</p>
+          </div>
+        </div>
+        <textarea id="transcript-output" class="transcript-output" readonly placeholder="Your transcript will appear here."></textarea>
+      </article>
+
+      <article class="results-card">
+        <div class="results-header">
+          <div>
+            <p class="status-label">Timed Segments</p>
+            <p class="field-hint">Useful when you need rough timestamps for editing or notes.</p>
+          </div>
+        </div>
+        <pre id="segments-output" class="segments-output">No segments yet.</pre>
+      </article>
+
+      <article class="results-card">
+        <div class="results-header">
+          <div>
+            <p class="status-label">Saved Transcriptions</p>
+            <p class="field-hint">Click a saved item to load it back into the page.</p>
+          </div>
+        </div>
+        <p id="saved-transcriptions-empty" class="field-hint">No saved transcriptions yet.</p>
+        <div id="saved-transcriptions-list" class="saved-list"></div>
+      </article>
+    </section>
+
+    <script src="/transcribe.js" defer></script>
+  </body>
+</html>

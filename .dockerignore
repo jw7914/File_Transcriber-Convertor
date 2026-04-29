@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log
+.npm
+.git
+.gitignore
+.DS_Store
+.codex
+uploads
+output

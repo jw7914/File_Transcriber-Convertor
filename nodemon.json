@@ -1,0 +1,14 @@
+{
+  "watch": [
+    "server.js",
+    "public"
+  ],
+  "ext": "js,json,html,css",
+  "ignore": [
+    "node_modules",
+    "uploads",
+    "output"
+  ],
+  "delay": "250",
+  "exec": "node server.js"
+}
